@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy 30th Monthsary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet"/>
+  <style>
+    /* Base styles */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #fde8ec;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: sans-serif;
+      color: #333;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 0.5em;
+      font-size: 2rem;
+    }
+
+    p.subtitle {
+      margin-bottom: 1.5em;
+      font-size: 1rem;
+      color: #666;
+    }
+
+    /* Envelope container */
+    .envelope {
+      position: relative;
+      width: 280px;
+      height: 180px;
+      cursor: pointer;
+      perspective: 800px;
+    }
+
+    /* Envelope back / body */
+    .envelope .body {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: white;
+      border: 2px solid #d9c0c4;
+      border-radius: 0 0 8px 8px;
+      overflow: hidden;
+    }
+
+    /* Envelope flap */
+    .envelope .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      border: 2px solid #d9c0c4;
+      border-bottom: none;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.6s ease;
+      clip-path: polygon(0 0, 100% 0, 50% 50%);
+    }
+
+    /* Letter inside */
+    .letter {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 220px;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.4s 0.6s ease;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.4rem;
+      color: #c12f5f;
+      line-height: 1.2;
+    }
+
+    /* Open state */
+    .envelope.open .flap {
+      transform: rotateX(-180deg);
+    }
+    .envelope.open .letter {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>For My Love</h1>
+  <p class="subtitle">Click the envelope 💌</p>
+
+  <div class="envelope" id="env">
+    <div class="flap"></div>
+    <div class="body"></div>
+    <div class="letter">Happy 30th Monthsary!<br/>I love you endlessly.</div>
+  </div>
+
+  <script>
+    const envelope = document.getElementById('env');
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
